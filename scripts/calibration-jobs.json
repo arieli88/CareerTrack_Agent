@@ -1,0 +1,12 @@
+[
+  { "expected": ["active"], "company": "בדיקות פלוס", "role": "QA Student", "location": "תל אביב, היברידי", "description": "משרת סטודנט בצוות בדיקות.", "requirements": "סטודנט שנה ב׳ ומעלה\nניסיון בכתיבת תרחישי בדיקה\nJira" },
+  { "expected": ["active"], "company": "סקר־נט", "role": "Junior Data Analyst", "location": "רעננה, היברידי", "description": "ניתוח סקרים ללקוחות.", "requirements": "Python ו־pandas\nExcel\nיכולת הצגת נתונים" },
+  { "expected": ["archive"], "company": "קרנל סיסטמס", "role": "Senior C++ Engineer", "location": "חיפה, משרד מלא", "description": "פיתוח מערכת הפעלה בזמן אמת.", "requirements": "7 שנות ניסיון ב־C++\nתואר שני" },
+  { "expected": ["archive"], "company": "מכירות פרו", "role": "מנהל מכירות שטח", "location": "אילת", "description": "ניהול צוות מכירות.", "requirements": "5 שנות ניסיון במכירות\nרכב צמוד" },
+  { "expected": ["active", "review"], "company": "מדיק־טק", "role": "Junior QA Automation", "location": "תל אביב, היברידי", "description": "אוטומציה למערכת רפואית. הגשה עד מחר.", "requirements": "Python\nSelenium\nSQL" },
+  { "expected": ["review", "active"], "company": "אפ־ווב", "role": "Junior Frontend Developer", "location": "הרצליה, היברידי", "description": "פיתוח ממשקי משתמש.", "requirements": "React\nJavaScript\nHTML/CSS\nGit" },
+  { "expected": ["archive"], "company": "דיפ־לרן", "role": "ML Researcher", "location": "תל אביב", "description": "מחקר מודלים.", "requirements": "דוקטורט במדעי המחשב\nפרסומים בכנסים" },
+  { "expected": ["active"], "company": "הלפ־דסק בע״מ", "role": "Technical Support, משרת סטודנט", "location": "פתח תקווה, היברידי", "description": "תמיכה טכנית ותיעוד תקלות למוצר תוכנה.", "requirements": "ניסיון בתמיכה טכנית\nאנגלית טובה" },
+  { "expected": ["review", "archive"], "company": "ביי־אינסייט", "role": "BI Developer", "location": "ירושלים, משרד מלא", "description": "בניית דוחות.", "requirements": "SQL ברמה גבוהה\nPower BI\nשנת ניסיון" },
+  { "expected": ["review", "active"], "company": "סטארט־אפ בהקמה", "role": "עוזר/ת מוצר", "location": "לא צוין", "description": "תפקיד מגוון עם הרבה אחריות. פרטים בשיחה.", "requirements": "ראש גדול\nזמינות גבוהה" }
+]
