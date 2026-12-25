@@ -79,7 +79,7 @@ INGEST_SECRET=local
 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085
 ```
 
-ואז `npm run demo:reset -- --yes` ו־`npm run dev`. בלי מפתח Gemini כל המסכים עובדים, והסוכן מדווח שחסר מפתח. לפני עבודה מול Firestore האמיתי מוחקים את השורה `FIRESTORE_EMULATOR_HOST`.
+ואז `npm run demo:reset -- --yes --showcase` ו־`npm run dev`. הדגל `--showcase` מוסיף נתוני תצוגה בדיוניים לכל המסכים. להצגה בכיתה מריצים בלעדיו. בלי מפתח Gemini כל המסכים עובדים, והסוכן מדווח שחסר מפתח. לפני עבודה מול Firestore האמיתי מוחקים את השורה `FIRESTORE_EMULATOR_HOST`.
 
 ## בדיקות
 ```bash

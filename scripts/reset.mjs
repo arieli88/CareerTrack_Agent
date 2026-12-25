@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { connect } from './firestore.mjs'
 import { applications, documents, gaps, logs, profile } from './seed-data.mjs'
+import { showcase } from './showcase-data.mjs'
 
 const COLLECTIONS = [
   'applications', 'jobs_inbox', 'emails_inbox', 'questions', 'action_log',
@@ -26,5 +27,16 @@ for (const { id, ...data } of applications) batch.set(db.collection('application
 for (const { path, ...data } of documents) batch.set(db.doc(path), data)
 for (const entry of logs) batch.set(db.collection('action_log').doc(), entry)
 for (const gap of gaps) batch.set(db.collection('skill_gaps').doc(gapId(gap.skill)), gap)
+
+// --showcase: נתונים עשירים להצצה בעיצוב. להצגה בכיתה מריצים בלי הדגל, כדי שהפעולות יהיו של הסוכן עצמו.
+if (process.argv.includes('--showcase')) {
+  for (const [name, items] of Object.entries(showcase.collections)) {
+    for (const { id, ...data } of items) batch.set(db.collection(name).doc(id), data)
+  }
+  for (const { path, ...data } of showcase.documents) batch.set(db.doc(path), data)
+  for (const entry of showcase.logs) batch.set(db.collection('action_log').doc(), entry)
+  for (const gap of showcase.gaps) batch.set(db.collection('skill_gaps').doc(gapId(gap.skill)), gap)
+  batch.set(db.doc('agent_state/current'), showcase.agentState)
+}
 await batch.commit()
 console.log(`נתוני ההדגמה נטענו לפרויקט ${project}`)
