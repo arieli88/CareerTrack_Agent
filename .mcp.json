@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "firebase": { "command": "npx", "args": ["-y", "firebase-tools@latest", "mcp"] },
+    "github": { "type": "http", "url": "https://api.githubcopilot.com/mcp/" }
+  }
+}
