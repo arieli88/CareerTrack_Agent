@@ -1,0 +1,9 @@
+rules_version = '2';
+// הגישה היא רק מהשרת דרך Admin SDK, שעוקף את הכללים. כל גישה מהדפדפן חסומה.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
