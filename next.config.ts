@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // הפינה השמאלית תפוסה על ידי כפתור הצ׳ט.
+  devIndicators: { position: 'bottom-right' },
   // המיומנויות נקראות מהדיסק בזמן ריצה, ולכן צריך לצרף אותן לפונקציות ב־Vercel.
   outputFileTracingIncludes: { '/**': ['./.claude/skills/**/*'] },
   headers: async () => [

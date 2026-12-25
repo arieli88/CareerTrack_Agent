@@ -12,10 +12,9 @@ export const Chat = () => {
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const end = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    // בלי ערך מוחזר: בדפדפנים חדשים scrollIntoView מחזיר Promise, ו־React היה מתייחס אליו כאל פונקציית ניקוי.
-    void end.current?.scrollIntoView({ block: 'nearest' })
+    list.current?.scrollTo({ top: list.current.scrollHeight })
   }, [messages, busy])
 
   const send = async (text: string) => {
@@ -36,7 +35,7 @@ export const Chat = () => {
 
   return (
     <div className="chat">
-      <div className="messages" role="log" aria-live="polite" aria-label="השיחה עם עמית">
+      <div ref={list} className="messages" role="log" aria-live="polite" aria-label="השיחה עם עמית">
         {!messages.length && (
           <div className="examples">
             <p>אפשר להתחיל באחת השאלות:</p>
@@ -52,12 +51,11 @@ export const Chat = () => {
           </div>
         ))}
         {busy && <p className="muted">עמית בודק בנתונים…</p>}
-        <div ref={end} />
       </div>
       {error && <p className="error" role="alert">⚠️ {error}</p>}
       <form className="composer" onSubmit={(event) => { event.preventDefault(); void send(draft) }}>
         <label htmlFor="chat-input" className="visually-hidden">הודעה לעמית</label>
-        <input id="chat-input" dir="auto" maxLength={4000} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="שאלו על המשרות, הראיונות או ההחלטות" />
+        <input id="chat-input" dir="auto" maxLength={4000} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="שאלו על המשרות והראיונות" />
         <button className="button" disabled={busy || !draft.trim()}>שלח</button>
       </form>
     </div>

@@ -5,9 +5,9 @@ import { usePathname } from 'next/navigation'
 
 const LINKS = [
   ['/', 'התיקיות שלי'],
+  ['/dashboard', 'דאשבורד'],
   ['/approvals', 'אישורים'],
   ['/log', 'מה הסוכן עשה'],
-  ['/chat', 'עמית'],
   ['/settings', 'הגדרות'],
 ] as const
 

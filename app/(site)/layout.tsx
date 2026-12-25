@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { logout } from '@/app/actions'
 import { AgentBar } from '@/components/AgentBar'
+import { ChatWidget } from '@/components/ChatWidget'
 import { Nav } from '@/components/Nav'
 import { requireSession } from '@/lib/auth'
 import { isFirestoreReady } from '@/lib/config'
@@ -21,6 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </header>
       {ready && <AgentBar />}
       <main id="content">{children}</main>
+      {ready && <ChatWidget />}
     </>
   )
 }

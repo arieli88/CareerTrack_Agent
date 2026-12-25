@@ -1,7 +1,11 @@
+import type { CSSProperties } from 'react'
+
 export const Score = ({ value }: { value: number }) => (
   <p className="score">
     <span className="score-track" aria-hidden>
-      {[1, 2, 3, 4, 5].map((step) => <span key={step} className={value >= step - 0.25 ? 'on' : ''} />)}
+      {[0, 1, 2, 3, 4].map((step) => (
+        <span key={step} style={{ '--fill': `${Math.min(1, Math.max(0, value - step)) * 100}%` } as CSSProperties} />
+      ))}
     </span>
     התאמה {value} מתוך 5
   </p>

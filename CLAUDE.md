@@ -11,6 +11,7 @@
 - `lib/agent/`: `loop.ts` (לולאה, מגבלות ועצירה), `tools.ts` (כל הכלים והבדיקות שלהם), `prompt.ts`, `skills.ts`
 - `lib/firestore/store.ts`: כל הגישה לנתונים, התור והנעילה. `undo.ts`: ביטול פעולה
 - `lib/approvals.ts`: השליחה היחידה לגורם חיצוני, בלי מודל
+- `lib/stats.ts`: כל המספרים בדאשבורד. `components/Chart.tsx`: הגרפים, HTML ו־CSS בלי ספרייה
 - `lib/gemini.ts`, `lib/google.ts`: קריאות REST ישירות, בלי SDK
 - `app/api/`: הנתיבים. `app/(site)/`: המסכים. `apps-script/`: קליטת מיילים
 - `.claude/skills/`: המיומנויות. הסוכן באתר טוען אותן בזמן ריצה, ולא רק Claude Code
