@@ -1,0 +1,35 @@
+{
+  "name": "careertrack-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:integration": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-careertrack \"vitest run tests/integration\"",
+    "emulator": "npx --yes firebase-tools@14 emulators:start --only firestore --project demo-careertrack",
+    "secrets": "node -e \"const r=()=>require('crypto').randomBytes(32).toString('hex');console.log('INGEST_SECRET='+r()+'\\nCRON_SECRET='+r())\"",
+    "google-auth": "node --env-file-if-exists=.env.local scripts/google-auth.mjs",
+    "demo:reset": "node --env-file-if-exists=.env.local scripts/reset.mjs",
+    "calibrate": "node --env-file-if-exists=.env.local scripts/calibrate.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
